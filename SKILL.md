@@ -1,6 +1,6 @@
 ---
 name: roblox-gui-reference
-description: Reference-exact Roblox game UI (ScreenGui menus, HUDs, shops, inventories, dialogs, popups, loading screens) built in Roblox Studio through the Roblox Studio MCP. Use whenever the user asks to make, design, build, recreate, restyle or fix a GUI or UI in Roblox. It requires reference mockups (desktop, phone, and a component-state sheet), generated with Codex, ForgeGUI or another image generator, or supplied by the user. If no generator is available and references are missing, it stops and asks. It measures every element against the reference and keeps fixing until the UI matches, restarts when fixing stalls, and verifies the UI on phone, tablet, desktop and console (off-screen, overlap, clipping, text overflow and size, contrast, touch targets, safe areas, images, gamepad, behavior) before delivery.
+description: Reference-exact Roblox game UI (ScreenGui menus, HUDs, shops, inventories, dialogs, popups, loading screens) built in Roblox Studio through the Roblox Studio MCP. Use whenever the user asks to make, design, build, recreate, restyle or fix a GUI or UI in Roblox. It requires reference mockups (desktop, phone, and a component-state sheet), generated with Gemini (Nano Banana 3) in the owner's Chrome, or supplied by the user. If no generator is available and references are missing, it stops and asks. It measures every element against the reference and keeps fixing until the UI matches, restarts when fixing stalls, and verifies the UI on phone, tablet, desktop and console (off-screen, overlap, clipping, text overflow and size, contrast, touch targets, safe areas, images, gamepad, behavior) before delivery.
 ---
 
 # Roblox GUI, reference-exact
@@ -50,16 +50,14 @@ Required references, per screen (saved in `<work>/refs/`):
 **A. The user gave images.** Copy them into `refs/` and map each one to a file in the table. Generate only what's missing,
 using the user's images as input so the style stays identical.
 
-**B. Find a generator.** Use the first that works:
-1. **Codex CLI** (`where codex`, image generation enabled):
-   `codex exec --skip-git-repo-check -s workspace-write -C "<work>/refs" -i <input images> "<prompt> Save the final image as desktop.png in the current directory."`
-   If the file isn't there, take the newest PNG under `~/.codex/generated_images/`.
-2. **ForgeGUI MCP** (`generation_image` with `type: "thumbnail"` for 16:9 full-screen mockups; `generation_gui` for
-   single assets). Pass earlier results in `reference_asset_ids` so everything shares one style. If it says
-   `insufficient_credits`, tell the user (https://forgegui.com/plans) and stop calling it.
-3. Any other image-generation MCP (ToolSearch "generate image"), or Gemini CLI with an image extension.
+**B. Generate with Gemini.** Gemini web (Nano Banana 3) in the owner's Chrome is the only image generator in this
+studio. Open `https://gemini.google.com/image` in a new Chrome tab (Claude in Chrome tools).
+The owner is already signed in; never sign in, sign out or change account settings. One chat per mockup, driven from the
+main session only, never from parallel subagents. Attach the earlier mockups as input so the style stays identical, ask
+for one screen, and save it under the exact file name from the table (`desktop.png` first).
+If Gemini is unavailable or reports a usage limit, stop and tell the owner which mockups are missing.
 
-If nothing works: **STOP** and ask the user for the missing mockups (name each file and say what it must show).
+If Gemini can't produce them: **STOP** and ask the user for the missing mockups (name each file and say what it must show).
 
 Prompts are in `references/mockup_prompts.md`. Generate `desktop.png` first, then the others **with desktop.png as input**.
 
@@ -79,10 +77,10 @@ Regenerate any image that contradicts the others. Show the user the set and cont
 
 ## Phase 3: Assets
 
-- Generate icons, buttons and frames with ForgeGUI `generation_gui` (`gui_icon`, `gui_button`, `gui_frame`, `gui_panel`, or
-  `gui_asset`) or `generation_image` `type:"mixed"` (transparent cut-out). Pass the mockup or earlier assets as references.
-  Compare every asset with the mockup and regenerate any that differ.
-- Upload with Roblox MCP `upload_image` (it takes http(s) URLs: a ForgeGUI artifact URL, or a local file served with
+- Generate icons, buttons and frames with Gemini web (Nano Banana 3), one chat per asset, prompts in
+  `references/mockup_prompts.md`. Attach the mockup or earlier assets as input images. Compare every asset with the
+  mockup and regenerate any that differ.
+- Upload with Roblox MCP `upload_image` (it takes http(s) URLs: a public image URL, or a local file served with
   `python -m http.server <port> --bind 127.0.0.1` from the asset folder). If upload fails, ask the user to upload through
   the Asset Manager and send the `rbxassetid://` ids. Record every id in the spec.
 - After inserting an asset, `G.verify` reports any image that failed to load (moderated or not owned).
@@ -149,6 +147,6 @@ Only when Phase 6 is fully green, tell the user:
 - that **nothing is saved until they save or publish the place**.
 
 ## Reference files
-- `references/mockup_prompts.md`: prompts for the desktop, phone and states mockups, plus ForgeGUI asset prompts.
+- `references/mockup_prompts.md`: prompts for the desktop, phone and states mockups, plus Gemini asset prompts.
 - `references/ui_spec_template.json`: spec format.
 - `references/roblox_ui_rules.md`: how to build Roblox UI that scales and works (sizing, text, safe areas, input, gamepad, server authority).

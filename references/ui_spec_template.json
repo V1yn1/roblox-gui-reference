@@ -25,7 +25,7 @@
     "item_hover": "card UIStroke #ffd84a, scale 1.03"
   },
   "assets": [
-    {"name": "CoinIcon", "id": "rbxassetid://0", "source": "ForgeGUI gui_icon, ref desktop.png"}
+    {"name": "CoinIcon", "id": "rbxassetid://0", "source": "Gemini icon, ref desktop.png"}
   ],
   "verify": {
     "required": ["StarterGui.ShopGui.Window", "StarterGui.ShopGui.Window.Header.Close"],

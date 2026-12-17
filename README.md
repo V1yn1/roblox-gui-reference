@@ -10,7 +10,7 @@ it on phone, tablet, desktop and console before delivery.
 1. **Reference gate.** Each screen needs a desktop mockup (1920x1080), a landscape-phone mockup, and a sheet showing
    each button in its normal, hover, pressed, disabled and controller-selected looks. A portrait mockup is also required
    if the game allows portrait.
-   - It generates missing mockups with Codex CLI, ForgeGUI or another image-generation MCP.
+   - It generates missing mockups with Gemini (Nano Banana 3) in your Chrome.
    - **If no generator is available, it stops and asks you for them.**
 2. **Spec.** It puts a measuring grid over each mockup and records every element's position, color, text, font and behavior.
 3. **Region-by-region build.** After each region:
@@ -33,7 +33,7 @@ it on phone, tablet, desktop and console before delivery.
 
 - Roblox Studio with the Roblox Studio MCP connected to Claude Code.
 - Python 3 with `Pillow` and `numpy` (for `overlay_layout.py`).
-- Optional, to generate mockups: [Codex CLI](https://github.com/openai/codex) with image generation, the ForgeGUI MCP, or another image-generation MCP.
+- Optional, to generate mockups: Gemini web (Nano Banana 3) in Chrome, signed in to Gemini.
 
 ## Install
 

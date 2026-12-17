@@ -36,11 +36,11 @@ The same Roblox game UI as the attached images, adapted for a PORTRAIT phone scr
 large touch targets, identical style, colors, icons and texts. No device frame.
 ```
 
-## Single assets (ForgeGUI `generation_gui` / `generation_image` type "mixed")
-- Icon: `type: "gui_icon"`: "<icon subject> icon for the <SCREEN> UI, same style as the reference: <style words>, centered, no text".
-- Button skin: `type: "gui_button"`: "empty button background, no text, <color>, <style>, for 9-slice scaling (flat center, detail only on the edges)".
-- Panel or frame: `type: "gui_frame"` / `"gui_panel"`: "empty window frame, no text, <style>, ornament only on the border so it can be 9-sliced".
-Always pass the mockup (or approved assets) in `reference_asset_ids`. Never bake text into a button or panel image.
+## Single assets (Gemini web, Nano Banana 3, one chat per asset)
+- Icon: "<icon subject> icon for the <SCREEN> UI, same style as the attached mockup: <style words>, centered, flat magenta background (keyed out later), no text".
+- Button skin: "empty button background, no text, <color>, <style>, for 9-slice scaling (flat center, detail only on the edges), flat magenta background (keyed out later)".
+- Panel or frame: "empty window frame, no text, <style>, ornament only on the border so it can be 9-sliced, flat magenta background (keyed out later)".
+Always attach the mockup (or approved assets) as input images. Never bake text into a button or panel image.
 Text is a TextLabel on top.
 
 ## Consistency review (required)
